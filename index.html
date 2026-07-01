@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vibe Coding Roadmap — 14 Weeks</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg: #050810;
+    --bg-card: #0c1322;
+    --bg-card-2: #0f1a2e;
+    --blue: #2fb6ff;
+    --blue-soft: #7cd4ff;
+    --blue-deep: #0a4d8c;
+    --text: #d7e6f5;
+    --text-dim: #7d92ab;
+    --line: #16263d;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: radial-gradient(circle at 15% 0%, #0a1830 0%, var(--bg) 45%) fixed;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    padding: 0 0 80px;
+  }
+
+  header{
+    padding: 70px 40px 50px;
+    text-align:center;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1{
+    font-family:'Orbitron', sans-serif;
+    font-weight:900;
+    font-size: 40px;
+    letter-spacing: 3px;
+    margin:0;
+    color:#fff;
+    text-shadow: 0 0 18px rgba(47,182,255,.55), 0 0 40px rgba(47,182,255,.25);
+  }
+  header h1 span{ color: var(--blue); }
+  header p.sub{
+    font-family:'Orbitron', sans-serif;
+    color: var(--blue-soft);
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+  header p.tag{
+    color: var(--text-dim);
+    max-width: 660px;
+    margin: 22px auto 0;
+    font-size: 16px;
+  }
+
+  .container{ max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .phase-divider{
+    margin: 64px 0 8px;
+    display:flex;
+    align-items:center;
+    gap: 14px;
+  }
+  .phase-divider .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--blue);
+    box-shadow: 0 0 10px rgba(47,182,255,.8);
+  }
+  .phase-divider .line{ flex:1; height:1px; background: var(--line); }
+  .phase-divider span.label{
+    font-family:'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--blue-soft);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stage{ margin-top: 44px; }
+  .stage-head{
+    display:flex;
+    align-items:baseline;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .stage-num{
+    font-family:'Orbitron', sans-serif;
+    font-size: 13px;
+    color: var(--bg);
+    background: var(--blue);
+    padding: 5px 12px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    white-space:nowrap;
+    box-shadow: 0 0 14px rgba(47,182,255,.5);
+  }
+  .stage-title{
+    font-family:'Orbitron', sans-serif;
+    font-size: 21px;
+    color:#fff;
+    letter-spacing: 1px;
+  }
+  .stage-title small{
+    display:block;
+    font-family:'Rajdhani', sans-serif;
+    font-size: 14px;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: .5px;
+    margin-top: 4px;
+  }
+
+  .card{
+    background: linear-gradient(160deg, var(--bg-card), var(--bg-card-2));
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue-deep);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    transition: border-color .2s;
+  }
+  .card:hover{ border-left-color: var(--blue); }
+
+  .card h3{
+    margin: 0 0 4px;
+    font-family:'Orbitron', sans-serif;
+    font-size: 16px;
+    color: var(--blue-soft);
+    font-weight: 500;
+    letter-spacing: .5px;
+  }
+  .card .meta{
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .card p{ margin: 0 0 10px; color: var(--text); font-size: 15.5px; }
+  .card p.why{
+    margin: 0 0 12px;
+    color: var(--text-dim);
+    font-size: 14.5px;
+    font-style: italic;
+    border-left: 2px solid var(--blue-deep);
+    padding-left: 12px;
+  }
+
+  .links{ display:flex; flex-wrap:wrap; gap:10px; }
+  .links a{
+    color: var(--bg);
+    background: var(--blue);
+    text-decoration:none;
+    font-size: 13px;
+    font-weight:600;
+    padding: 7px 14px;
+    border-radius: 4px;
+    letter-spacing:.3px;
+    transition: all .15s;
+    display:inline-block;
+  }
+  .links a:hover{ background: var(--blue-soft); box-shadow: 0 0 12px rgba(47,182,255,.6); }
+  .links a.alt{
+    background: transparent;
+    color: var(--blue-soft);
+    border: 1px solid var(--blue-deep);
+  }
+  .links a.alt:hover{ border-color: var(--blue); background: rgba(47,182,255,.08); }
+
+  .milestone{
+    margin: 56px 0;
+    text-align:center;
+    padding: 26px;
+    border: 1px solid var(--blue-deep);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(47,182,255,.06), transparent);
+  }
+  .milestone .tag-label{
+    font-family:'Orbitron', sans-serif;
+    color: var(--blue);
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+  .milestone p{ color: var(--text-dim); margin: 8px 0 0; font-size: 15px; }
+
+  footer{
+    text-align:center;
+    margin-top: 70px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: .5px;
+  }
+  footer .brand{
+    font-family:'Orbitron', sans-serif;
+    color: var(--blue-soft);
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  @media print{
+    @page{ size: A4; margin: 0; }
+    body{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    header{ padding: 50px 40px 36px; }
+    header h1{ font-size: 32px; }
+    .phase-divider{ margin: 44px 0 6px; break-after: avoid; }
+    .stage{ margin-top: 30px; break-inside: avoid-page; }
+    .stage-head{ break-after: avoid; }
+    .card{ break-inside: avoid; padding: 18px 22px; margin-bottom: 13px; }
+    .milestone{ break-inside: avoid; margin: 36px 0; }
+    .links{ display:block; }
+    .links a{
+      background: none !important;
+      color: var(--blue-soft) !important;
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0;
+      text-decoration: underline;
+      font-weight: 600;
+      display: inline;
+      margin-right: 14px;
+    }
+    .links a.alt{ text-decoration: underline; }
+    footer{ margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="sub">From zero to shipped</p>
+  <h1>VIBE <span>CODING</span> ROADMAP</h1>
+  <p class="tag">A 14-week, 100% free path — starting with an official AI literacy certification, then deep, unhurried coverage of HTML, CSS, and JavaScript, and ending with you shipping a project using an AI coding tool.</p>
+</header>
+
+<div class="container">
+
+  <div class="phase-divider"><div class="dot"></div><span class="label">Phase 1 — AI literacy</span><div class="line"></div></div>
+
+  <!-- WEEK 1 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 1</div>
+      <div class="stage-title">Start here: official prompt literacy certification
+        <small>Understand AI as a tool before you start coding with it</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>One Million Prompters</h3>
+      <div class="meta">Free certified course · 4 modules · ~4 hours · Dubai Future Foundation</div>
+      <p>A free, structured certification covering AI and Generative AI basics, prompt engineering for chatbots, AI-powered productivity, and creative AI tools. Four 1-hour modules, each with a short test, ending in a certificate.</p>
+      <p class="why">Why first: every later step in this roadmap involves talking to an AI tool. Knowing how to phrase a prompt, what AI can and can't reliably do, and how to iterate on its answers makes every following week faster and less frustrating.</p>
+      <div class="links">
+        <a href="https://dub.ai/en/omp/" target="_blank">Start course</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Intro to large language models</h3>
+      <div class="meta">Video · 1 hour · Andrej Karpathy</div>
+      <p>A general-audience explainer of what an LLM actually is, how it's trained, and why it sometimes confidently gets things wrong. Watch this alongside or right after the course above.</p>
+      <p class="why">Why: the One Million Prompters course teaches you to use AI; this video teaches you why it behaves the way it does — which matters once you start trusting (or doubting) AI-generated code.</p>
+      <div class="links">
+        <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank">Watch on YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 2</div>
+      <div class="stage-title">Generative AI fundamentals, expanded
+        <small>Go one level deeper before moving to code</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Generative AI for beginners</h3>
+      <div class="meta">Course · 18 lessons · Microsoft (free)</div>
+      <p>Starts from the absolute basics of generative AI and LLMs, then moves into prompt engineering and how AI applications are actually built under the hood — APIs, models, and tooling.</p>
+      <p class="why">Why: this bridges the gap between "using AI" (week 1) and "building with AI" (the rest of this roadmap). It introduces the vocabulary — API, model, token — you'll keep running into.</p>
+      <div class="links">
+        <a href="https://github.com/microsoft/generative-ai-for-beginners" target="_blank">Open course</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"><div class="dot"></div><span class="label">Phase 2 — HTML & CSS</span><div class="line"></div></div>
+
+  <!-- WEEK 3-4 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 3&ndash;4</div>
+      <div class="stage-title">HTML — structure of a webpage
+        <small>What you're looking at when AI generates a page</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Responsive Web Design — HTML sections</h3>
+      <div class="meta">Course · freeCodeCamp (free, certificate)</div>
+      <p>Covers semantic HTML: headings, paragraphs, links, images, forms, tables, and the difference between block and inline elements. Taught through small, hands-on challenges rather than passive video.</p>
+      <p class="why">Why two weeks: HTML looks simple but the details (semantic tags, accessibility attributes, form structure) are exactly what AI tools generate constantly — you need to recognize good HTML from sloppy HTML on sight.</p>
+      <div class="links">
+        <a href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank">Start course</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>MDN HTML reference</h3>
+      <div class="meta">Free reference docs · Mozilla</div>
+      <p>Keep this open in a tab while you work. Whenever you see an HTML tag you don't recognize in AI-generated code, look it up here instead of guessing.</p>
+      <div class="links">
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">Open reference</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 5-6 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 5&ndash;6</div>
+      <div class="stage-title">CSS — styling and layout
+        <small>The most common place vibe-coded UIs visually break</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Responsive Web Design — CSS sections</h3>
+      <div class="meta">Course · freeCodeCamp (free, certificate)</div>
+      <p>Continues the same course into CSS: selectors, the box model, flexbox, grid, and responsive design for different screen sizes. This is where layouts actually come together visually.</p>
+      <p class="why">Why two weeks: flexbox and grid in particular take real repetition to feel natural. Rushing this is the single biggest reason people can't fix a broken layout an AI tool produces.</p>
+      <div class="links">
+        <a href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank">Continue course</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Flexbox Froggy & Grid Garden</h3>
+      <div class="meta">Free interactive games</div>
+      <p>Two small browser games that teach flexbox and CSS grid through puzzles instead of theory. Genuinely effective for making the layout systems click.</p>
+      <div class="links">
+        <a href="https://flexboxfroggy.com/" target="_blank">Flexbox Froggy</a>
+        <a href="https://cssgridgarden.com/" target="_blank" class="alt">Grid Garden</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"><div class="dot"></div><span class="label">Phase 3 — JavaScript</span><div class="line"></div></div>
+
+  <!-- WEEK 7-9 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 7&ndash;9</div>
+      <div class="stage-title">JavaScript fundamentals
+        <small>The language that makes pages interactive — and where most AI logic lives</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>JavaScript Algorithms and Data Structures</h3>
+      <div class="meta">Course · ~30 hrs · freeCodeCamp (free, certificate)</div>
+      <p>Variables, data types, functions, loops, arrays, objects, and basic algorithms. This is the core vocabulary of programming logic, taught through progressively harder challenges.</p>
+      <p class="why">Why three weeks: this is the single most important block in the whole roadmap. Almost everything an AI coding tool generates is JavaScript logic — if you can't read it, you can't catch its mistakes.</p>
+      <div class="links">
+        <a href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/" target="_blank">Start course</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>JavaScript.info</h3>
+      <div class="meta">Free interactive book</div>
+      <p>A clearer, more example-driven companion or alternative to freeCodeCamp's explanations. Especially good for understanding *why* something works, not just that it does.</p>
+      <div class="links">
+        <a href="https://javascript.info/" target="_blank">Open book</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 10 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 10</div>
+      <div class="stage-title">The DOM and browser interactivity
+        <small>How JavaScript actually changes what's on screen</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>DOM manipulation, freeCodeCamp's continued curriculum</h3>
+      <div class="meta">Lessons · free · freeCodeCamp</div>
+      <p>Selecting elements, listening for clicks and input, updating content live on the page. This is what turns a static HTML page into something that responds to a user.</p>
+      <p class="why">Why: this is the exact mechanism behind buttons, forms, and live updates — the most common features you'll ask AI tools to build.</p>
+      <div class="links">
+        <a href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/" target="_blank">Continue curriculum</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"><div class="dot"></div><span class="label">Phase 4 — Tooling & systems</span><div class="line"></div></div>
+
+  <!-- WEEK 11 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 11</div>
+      <div class="stage-title">How the web, Git & terminal work
+        <small>The tooling every vibe coding app assumes you already know</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>How does the internet work?</h3>
+      <div class="meta">Video · ~25 min · freeCodeCamp</div>
+      <p>Client-server architecture, HTTP requests and responses, and what an API call actually does — what's really happening when an AI tool says "I called the API."</p>
+      <div class="links">
+        <a href="https://www.youtube.com/results?search_query=freecodecamp+how+does+the+internet+work" target="_blank">Search & watch</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Learn Git Branching</h3>
+      <div class="meta">Interactive sandbox · free</div>
+      <p>The best way to actually understand commits, branches, and merges — visually, by doing it, not reading about it.</p>
+      <p class="why">Why it matters for vibe coding: when an AI tool's change breaks something, Git is how you undo it without losing your other work.</p>
+      <div class="links">
+        <a href="https://learngitbranching.js.org/" target="_blank">Open sandbox</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Command Line Basics</h3>
+      <div class="meta">Lesson · free · The Odin Project</div>
+      <p>Short and focused: cd, ls, mkdir, and running scripts. Everything you need, nothing you don't.</p>
+      <div class="links">
+        <a href="https://www.theodinproject.com/lessons/foundations-command-line-basics" target="_blank">Open lesson</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 12 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 12</div>
+      <div class="stage-title">Debugging, project structure & JSON
+        <small>So you can navigate and fix what the AI builds for you</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Debugging fundamentals</h3>
+      <div class="meta">Lesson · free · The Odin Project</div>
+      <p>How to read an error message top to bottom, find the actual line that broke, and search for it effectively. The single highest-leverage skill for working with AI-generated code.</p>
+      <div class="links">
+        <a href="https://www.theodinproject.com/lessons/foundations-debugging" target="_blank">Open lesson</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>The Odin Project — Foundations</h3>
+      <div class="meta">Course · free</div>
+      <p>Wraps everything so far into real folder structures and small projects — this is where package.json, npm, and JSON data finally click into place.</p>
+      <div class="links">
+        <a href="https://www.theodinproject.com/paths/foundations/courses/foundations" target="_blank">Start path</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-divider"><div class="dot"></div><span class="label">Phase 5 — Build & ship</span><div class="line"></div></div>
+
+  <!-- WEEK 13 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 13</div>
+      <div class="stage-title">Capstone project
+        <small>Build one small thing, end to end, by hand</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Build a to-do app with local storage</h3>
+      <div class="meta">Self-directed project</div>
+      <p>No tutorial needed: combine everything above. HTML/CSS for the interface, JavaScript for the logic, Git commits along the way, and your own debugging when something breaks. This is the proof you're actually ready, not just exposed.</p>
+      <div class="links">
+        <a href="https://www.theodinproject.com/lessons/node-path-javascript-todo-list" target="_blank">Project guide (Odin)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 14 -->
+  <div class="stage">
+    <div class="stage-head">
+      <div class="stage-num">WEEK 14</div>
+      <div class="stage-title">Prompting well & verifying AI output
+        <small>The actual vibe coding skill</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Prompt engineering overview</h3>
+      <div class="meta">Docs · free · Anthropic</div>
+      <p>Being clear and specific, giving examples, asking for step-by-step reasoning — techniques that directly transfer to tools like Claude Code, Cursor, and Bolt, building on what you learned in week 1.</p>
+      <div class="links">
+        <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank">Read docs</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Now: open a vibe coding tool and build</h3>
+      <div class="meta">Practice</div>
+      <p>Pick one tool (Claude Code, Cursor, Bolt, Replit) and rebuild your to-do app — or a new small idea — describing what you want instead of writing it line by line. Use everything from the last 13 weeks to read, question, and verify what comes back.</p>
+    </div>
+  </div>
+
+  <div class="milestone">
+    <div class="tag-label">END STATE</div>
+    <p>You understand how AI works and how to prompt it well, you can read and write real HTML, CSS, and JavaScript, and you can use Git to undo what breaks while building real things fast.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="brand">VIBE CODING ROADMAP — 14 WEEKS</div>
+  All resources listed are free at the time of writing. Pace assumes a relaxed, part-time schedule — adjust week counts up or down to fit your availability.
+</footer>
+
+</body>
+</html>
